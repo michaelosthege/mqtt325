@@ -102,8 +102,8 @@ class Mqtt325App:
                 # this heartbeat route, therefore the publish topic
                 # will always be available:
                 ptopic = hb.to_output_topic(src)
-                assert ptopic is None
-                logger.info("💔 (%s) → (%s) OFFLINE", src)
+                assert ptopic is not None
+                logger.info("💔 (%s) → (%s) OFFLINE", src, ptopic)
                 client.publish(ptopic, "OFFLINE")
         return
 
